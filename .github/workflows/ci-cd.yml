@@ -1,0 +1,127 @@
+
+name: CI/CD AgendaTurnos
+
+# Ejecutar ante cambios enviados a main y solicitudes de integracion.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Permitir solo lectura del contenido del repositorio.
+permissions:
+  contents: read
+
+# Cancelar ejecuciones anteriores de la misma rama o referencia.
+concurrency:
+  group: agendaturnos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  # TRABAJO 1: Validar Compose y construir la imagen Docker.
+  construir:
+    name: Construir imagen Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar configuracion de Compose
+        run: docker compose config
+
+      - name: Construir imagen Docker
+        run: docker compose build
+
+  # TRABAJO 2: Iniciar la aplicacion y verificar sus rutas HTTP.
+  # Solo se ejecuta si el trabajo de construccion finaliza correctamente.
+  probar:
+    name: Pruebas de la aplicacion
+    needs: construir
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      # Cada trabajo utiliza un entorno independiente, por eso reconstruye la imagen.
+      - name: Iniciar aplicacion
+        run: docker compose up -d --build
+
+      # Comprobar las respuestas HTTP y el contenido esperado de ambas paginas.
+      - name: Verificar rutas de la aplicacion
+        run: |
+          for intento in {1..12}; do
+            if pagina_principal="$(curl --fail --silent http://localhost:8080/)" &&
+               pagina_verificacion="$(curl --fail --silent http://localhost:8080/verificacion.html)" &&
+               echo "$pagina_principal" | grep -qi "AgendaTurnos" &&
+               echo "$pagina_verificacion" | grep -qi "servicio"; then
+              echo "Rutas de la aplicacion verificadas correctamente."
+              exit 0
+            fi
+
+            echo "Esperando que la aplicacion este disponible..."
+            sleep 5
+          done
+
+          echo "Error: no fue posible verificar las rutas."
+          docker compose ps
+          docker compose logs --no-color agendaturnos
+          exit 1
+
+      # Recopilar los registros incluso si un paso anterior falla.
+      - name: Recopilar registros de la aplicacion
+        if: always()
+        run: docker compose logs --no-color agendaturnos || true
+
+      # Eliminar contenedores y recursos utilizados durante las pruebas.
+      - name: Limpiar entorno de pruebas
+        if: always()
+        run: docker compose down --volumes --remove-orphans
+
+  # TRABAJO 3: Simular el despliegue despues de superar las pruebas.
+  # Solo se ejecuta ante un push directo o integrado en la rama main.
+  desplegar:
+    name: Despliegue simulado
+    needs: probar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Iniciar aplicacion
+        run: docker compose up -d --build
+
+      # Verificar la aplicacion despues del despliegue simulado.
+      - name: Verificar despliegue
+        run: |
+          for intento in {1..12}; do
+            if pagina_principal="$(curl --fail --silent http://localhost:8080/)" &&
+               pagina_verificacion="$(curl --fail --silent http://localhost:8080/verificacion.html)" &&
+               echo "$pagina_principal" | grep -qi "AgendaTurnos" &&
+               echo "$pagina_verificacion" | grep -qi "servicio"; then
+              echo "Despliegue verificado correctamente."
+              exit 0
+            fi
+
+            echo "Esperando que la aplicacion este disponible..."
+            sleep 5
+          done
+
+          echo "Error: la verificacion del despliegue fallo."
+          docker compose ps
+          docker compose logs --no-color agendaturnos
+          exit 1
+
+      # Revisar el estado del servicio en el entorno de GitHub Actions.
+      - name: Revisar estado del servicio
+        if: always()
+        run: docker compose ps
+
+      # Eliminar contenedores y recursos del despliegue simulado.
+      - name: Limpiar entorno de despliegue
+        if: always()
+        run: docker compose down --volumes --remove-orphans

@@ -1,0 +1,24 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales y de editores
+*.tmp
+*.log
+*.swp
+.vscode/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Dependencias y archivos generados
+node_modules/
+__pycache__/
+*.pyc
+
+# Archivos de respaldo
+*.bak
+*.old
