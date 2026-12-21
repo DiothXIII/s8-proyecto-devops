@@ -107,3 +107,131 @@ nav a:hover {
 .tarjeta p {
     line-height: 1.5;
 }
+
+.horarios {
+    background-color: #FFFFFF;
+    padding: 50px 40px;
+}
+
+.horarios h2 {
+    color: #17365D;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.descripcion {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lista-horarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta-horario {
+    background-color: #F1F4F8;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #DCE3EB;
+    text-align: center;
+}
+
+.tarjeta-horario h3 {
+    color: #17365D;
+    margin-bottom: 15px;
+}
+
+.tarjeta-horario p {
+    margin-bottom: 8px;
+}
+
+.solicitud {
+    padding: 50px 40px;
+}
+
+.solicitud h2 {
+    text-align: center;
+    color: #17365D;
+    margin-bottom: 15px;
+}
+
+.solicitud form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.solicitud input,
+.solicitud select {
+    padding: 12px;
+    border: 1px solid #DCE3EB;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.solicitud label {
+    font-weight: bold;
+    color: #17365D;
+}
+
+.solicitud button {
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.estado {
+    background-color: #E5F3ED;
+    color: #216B50;
+    padding: 20px 40px;
+    text-align: center;
+}
+
+.estado strong {
+    color: #278568;
+}
+
+.estado small {
+    display: block;
+    margin-top: 5px;
+}
+
+footer {
+    background-color: #17365D;
+    color: #FFFFFF;
+    padding: 25px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+.verificacion {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.verificacion h1 {
+    color: #17365D;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.verificacion p {
+    color: #263445;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.verificacion .boton {
+    margin-top: 15px;
+}

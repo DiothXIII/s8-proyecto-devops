@@ -8,7 +8,6 @@
 </head>
 
 <body>
-
 <header>
     <div class="contenedor">
         <h1>AgendaTurnos</h1>
@@ -74,9 +73,94 @@
         </div>
     </section>
 
+    <section id="horarios" class="horarios">
+        <div class="contenedor">
+
+            <h2>Horarios disponibles</h2>
+
+            <p class="descripcion">
+                Consulta nuestros horarios referenciales de atención.
+            </p>
+
+            <div class="lista-horarios">
+
+                <article class="tarjeta-horario">
+                    <h3>Lunes a miércoles</h3>
+                    <p>09:00 - 13:00</p>
+                    <p>15:00 - 18:00</p>
+                </article>
+
+                <article class="tarjeta-horario">
+                    <h3>Jueves y viernes</h3>
+                    <p>09:00 - 13:00</p>
+                    <p>15:00 - 17:00</p>
+                </article>
+
+                <article class="tarjeta-horario">
+                    <h3>Sábado</h3>
+                    <p>09:00 - 13:00</p>
+                    <p>Atención parcial</p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="solicitud" class="solicitud">
+        <div class="contenedor">
+
+            <h2>Solicitar una hora</h2>
+
+            <p class="descripcion">
+                Completa los datos para simular una solicitud de atención.
+                Esta demostración no envía información.
+            </p>
+
+            <form>
+
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" placeholder="Ejemplo: Juan Pérez">
+
+                <label for="especialidad">Especialidad</label>
+                <select id="especialidad">
+                    <option value="">Selecciona una especialidad</option>
+                    <option>Medicina General</option>
+                    <option>Cardiología</option>
+                    <option>Pediatría</option>
+                    <option>Neurología</option>
+                </select>
+
+                <label for="fecha">Fecha preferida</label>
+                <input type="date" id="fecha">
+
+                <button type="button" class="boton">
+                    Simular solicitud
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <section class="estado">
+        <div class="contenedor">
+            <p>
+                Estado del portal:
+                <strong>Disponible</strong>
+            </p>
+            <small>Indicador visual de demostración.</small>
+        </div>
+    </section>
+
 </main>
 
+<footer>
+    <div class="contenedor">
+        <p>AgendaTurnos | Entorno de demostración</p>
+        <p>Proyecto académico DevOps - 2026</p>
+    </div>
+</footer>
+
 </body>
-
-
 </html>
