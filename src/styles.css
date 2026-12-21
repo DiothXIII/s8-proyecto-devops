@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F1F4F8;
+    color: #263445;
+}
+
+header {
+    background-color: #17365D;
+    color: #FFFFFF;
+    padding: 20px 40px;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.bienvenida {
+    background-color: #FFFFFF;
+    padding: 65px 40px;
+    text-align: center;
+}
+
+.bienvenida h2 {
+    color: #17365D;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.bienvenida p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #3976A8;
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background-color: #17365D;
+}
+
+.especialidades {
+    padding: 50px 40px;
+}
+
+.especialidades h2 {
+    color: #17365D;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.lista-especialidades {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #DCE3EB;
+}
+
+.tarjeta h3 {
+    color: #17365D;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    line-height: 1.5;
+}
